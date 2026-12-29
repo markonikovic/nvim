@@ -5,7 +5,7 @@ return {
 	config = function()
 		local config = require("nvim-treesitter.configs")
 		config.setup({
-      ensure_installed = { "go", "gomod", "gosum", "python","javascript", "typescript"},
+      ensure_installed = { "python","javascript", "typescript"},
 			highlight = { enable = true },
 			indent = { enable = true },
       auto_install = true,
