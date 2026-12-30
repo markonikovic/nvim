@@ -1,15 +1,21 @@
 return {
-	"nvim-treesitter/nvim-treesitter",
-	branch = "master",
-	lazy = false,
-	config = function()
-		local config = require("nvim-treesitter.configs")
-		config.setup({
-      ensure_installed = { "python","javascript", "typescript"},
-			highlight = { enable = true },
-			indent = { enable = true },
-      auto_install = true,
-      auto_sync = false
-		})
-	end,
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
+    build = ":TSUpdate",
+
+    config = function()
+        require("nvim-treesitter").setup({
+            install_dir = vim.fn.stdpath("data") .. "/site",
+        })
+
+        require("nvim-treesitter").install({
+            "python",
+            "javascript",
+            "typescript",
+            "markdown",
+            "markdown_inline",
+        })
+    end,
 }
+
